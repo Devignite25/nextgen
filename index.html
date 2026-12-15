@@ -221,6 +221,12 @@
   .footer-contact li{margin-bottom:.55rem;}
   .footer-contact a{color:#fff;text-decoration:none;}
   .footer-contact a:hover{text-decoration:underline;}
+  .footer-links a{color:#cfc9b4;font-size:.95rem;text-decoration:none;}
+  .footer-links a:hover{color:#fff;text-decoration:underline;}
+  .sms-disclosure{border-top:1px solid rgba(255,255,255,.12);padding:1.4rem 0;margin-bottom:1.6rem;font-size:.88rem;color:#cfc9b4;}
+  .sms-disclosure a{color:#fff;text-decoration:underline;}
+  .form-sms-disclosure{font-size:.88rem;color:var(--muted);margin:0 0 1.4rem;}
+  .form-sms-disclosure a{color:var(--forest);font-weight:600;text-decoration:underline;}
   .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#a89f86;}
   .usda-statements{background:#efe9d8;padding:3rem 0;color:#4c554c;font-size:.82rem;line-height:1.65;}
   .usda-statements h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--forest);margin:1.6rem 0 .5rem;}
@@ -579,6 +585,7 @@
             <input type="checkbox" id="vConsent" required>
             <label for="vConsent">I understand NextGen AgriSolutions will use this information to contact me about its veteran programs and will not share it outside the program team without my permission. *</label>
           </div>
+          <p class="form-sms-disclosure">SMS Disclosure: By providing your phone number, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a>.</p>
           <button type="submit" class="btn btn-forest" style="width:100%;font-size:1.05rem;">Submit Interest Form</button>
         </form>
       </div>
@@ -716,6 +723,7 @@
           <li><button onclick="showPage('careers')">Careers</button></li>
           <li><button onclick="showPage('news')">News</button></li>
           <li><button onclick="showPage('contact')">Contact</button></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
       </div>
       <div>
@@ -728,6 +736,7 @@
         </ul>
       </div>
     </div>
+    <p class="sms-disclosure" id="sms-disclosure">SMS Disclosure: By providing your phone number, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a>.</p>
     <div class="footer-bottom">
       <span>© 2025 NextGen AgriSolutions Inc. All rights reserved.</span>
       <span>A USDA grant recipient · Equal opportunity provider</span>
