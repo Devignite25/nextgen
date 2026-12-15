@@ -585,7 +585,11 @@
             <input type="checkbox" id="vConsent" required>
             <label for="vConsent">I understand NextGen AgriSolutions will use this information to contact me about its veteran programs and will not share it outside the program team without my permission. *</label>
           </div>
-          <p class="form-sms-disclosure">SMS Disclosure: By providing your phone number, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          <div class="checkbox-group">
+            <input type="checkbox" id="vSmsConsent" name="smsConsent" value="yes">
+            <label for="vSmsConsent">Yes, I agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. (Optional)</label>
+          </div>
+          <p class="form-sms-disclosure">SMS Disclosure: By checking the SMS consent box on our Veteran Programs Interest Form, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent to receive text messages is not a condition of joining any program. See our <a href="privacy.html">Privacy Policy</a>.</p>
           <button type="submit" class="btn btn-forest" style="width:100%;font-size:1.05rem;">Submit Interest Form</button>
         </form>
       </div>
@@ -736,7 +740,7 @@
         </ul>
       </div>
     </div>
-    <p class="sms-disclosure" id="sms-disclosure">SMS Disclosure: By providing your phone number, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <p class="sms-disclosure" id="sms-disclosure">SMS Disclosure: By checking the SMS consent box on our Veteran Programs Interest Form, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent to receive text messages is not a condition of joining any program. See our <a href="privacy.html">Privacy Policy</a>.</p>
     <div class="footer-bottom">
       <span>© 2025 NextGen AgriSolutions Inc. All rights reserved.</span>
       <span>A USDA grant recipient · Equal opportunity provider</span>
@@ -842,6 +846,8 @@
     if(val('vUsda')) extras.push('USDA programs: ' + val('vUsda'));
     if(val('vBestTime')) extras.push('Best time to reach: ' + val('vBestTime'));
     if(val('vHeard')) extras.push('Heard about us: ' + val('vHeard'));
+    var sms = document.getElementById('vSmsConsent');
+    extras.push('SMS consent: ' + (sms && sms.checked ? 'Yes, opted in to text messages' : 'No, do not text'));
     var msg = val('vGoals');
     if(extras.length) msg += (msg ? '\n\n' : '') + extras.join('\n');
     return {
