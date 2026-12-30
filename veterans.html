@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veteran Programs Interest Form — NextGen AgriSolutions Inc.</title>
+<link rel="canonical" href="https://www.nextgenagrisolutions.org/veterans">
+<link rel="icon" type="image/png" href="images/logo/logo-1-150x150.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1e3d2b;
+    --forest-deep:#142a1e;
+    --pine:#2f5d3f;
+    --cream:#faf7f0;
+    --parchment:#f1ebdd;
+    --gold:#b9862f;
+    --gold-soft:#d9b96a;
+    --ink:#232a24;
+    --muted:#5d665d;
+    --line:#e2dac6;
+    --white:#ffffff;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --radius:10px;
+    --shadow:0 10px 30px rgba(20,42,30,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:var(--pine);}
+  .container{max-width:1140px;margin:0 auto;padding:0 1.5rem;}
+
+  /* ---------- utility bar ---------- */
+  .utility-bar{background:var(--forest-deep);color:#f4efe2;font-size:.85rem;padding:.55rem 0;}
+  .utility-bar .container{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+  .utility-bar strong{color:var(--gold-soft);}
+  .utility-bar a{color:#f4efe2;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600;}
+  .utility-bar a:hover{color:var(--gold-soft);}
+
+  /* ---------- header ---------- */
+  .site-header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:1rem;}
+  .brand{display:flex;align-items:center;gap:.8rem;cursor:pointer;background:none;border:none;text-align:left;}
+  .brand img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line);}
+  .brand-text{line-height:1.15;}
+  .brand-text .name{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--forest);display:block;}
+  .brand-text .sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+  .main-nav{display:flex;align-items:center;gap:.25rem;list-style:none;}
+  .nav-item{background:none;border:none;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:.7rem .9rem;cursor:pointer;border-bottom:2px solid transparent;}
+  .nav-item:hover{color:var(--pine);}
+  .nav-item.active{color:var(--forest);border-bottom-color:var(--gold);}
+  .nav-cta{background:var(--forest);color:#fff;border:none;font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.7rem 1.3rem;border-radius:6px;cursor:pointer;margin-left:.6rem;}
+  .nav-cta:hover{background:var(--pine);}
+  .mobile-toggle{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem;cursor:pointer;}
+  .mobile-toggle span{display:block;width:22px;height:2px;background:var(--forest);margin:5px 0;}
+
+  /* ---------- pages ---------- */
+  .page{display:none;}
+  .page.active{display:block;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;color:#fff;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:url('images/logo/pexels-pixabay-461284-scaled.jpg') center 60%/cover no-repeat;}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,42,30,.92) 0%,rgba(20,42,30,.72) 45%,rgba(20,42,30,.35) 100%);}
+  .hero-inner{position:relative;z-index:2;padding:6.5rem 0 6rem;max-width:1140px;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem;}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:1.1rem;border-bottom:2px solid var(--gold);padding-bottom:.4rem;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:3.4rem;line-height:1.12;max-width:640px;margin-bottom:1.3rem;}
+  .hero p.lead{font-size:1.18rem;color:#e9e4d4;max-width:600px;margin-bottom:2.2rem;}
+  .btn{display:inline-block;font-weight:600;font-size:.95rem;padding:.95rem 2rem;border-radius:6px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:background .2s ease,transform .15s ease;}
+  .btn-gold{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .btn-gold:hover{background:#a5761f;}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.65);}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+  .btn-forest{background:var(--forest);color:#fff;}
+  .btn-forest:hover{background:var(--pine);}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+
+  /* ---------- trust strip ---------- */
+  .trust-strip{background:var(--forest);color:#f2eee1;}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1140px;margin:0 auto;}
+  .trust-cell{padding:1.8rem 1rem;text-align:center;border-left:1px solid rgba(255,255,255,.12);}
+  .trust-cell:first-child{border-left:none;}
+  .trust-num{font-family:var(--serif);font-size:2.1rem;font-weight:600;color:var(--gold-soft);display:block;line-height:1.2;}
+  .trust-label{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#cfc9b4;}
+
+  /* ---------- sections ---------- */
+  section.block{padding:5rem 0;}
+  section.block.tint{background:var(--parchment);}
+  .section-head{max-width:720px;margin-bottom:3rem;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:block;}
+  h2.section-title{font-family:var(--serif);font-weight:600;font-size:2.4rem;line-height:1.2;color:var(--forest);margin-bottom:1rem;}
+  .section-head p{color:var(--muted);font-size:1.08rem;}
+
+  /* ---------- mission values ---------- */
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem;}
+  .value{border-top:3px solid var(--gold);padding-top:1.2rem;}
+  .value h3{font-family:var(--serif);font-size:1.25rem;color:var(--forest);margin-bottom:.4rem;}
+  .value p{font-size:.95rem;color:var(--muted);}
+
+  /* ---------- service cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.75rem;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem;box-shadow:var(--shadow);position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);border-radius:var(--radius) var(--radius) 0 0;}
+  .card h3{font-family:var(--serif);font-size:1.5rem;color:var(--forest);margin-bottom:.7rem;}
+  .card p{color:var(--muted);font-size:1rem;margin-bottom:1rem;}
+  .checklist{list-style:none;margin:0 0 1.4rem;padding:0;}
+  .checklist li{padding:.3rem 0 .3rem 1.7rem;position:relative;font-size:.95rem;color:var(--ink);}
+  .checklist li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700;}
+  .text-btn{background:none;border:none;color:var(--pine);font-weight:700;font-size:.92rem;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:4px;}
+  .text-btn:hover{color:var(--forest);}
+
+  /* ---------- HPG ---------- */
+  .hpg-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:start;}
+  .hpg-facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0;}
+  .hpg-fact{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:1.2rem;text-align:center;}
+  .hpg-fact .n{font-family:var(--serif);font-size:1.9rem;color:var(--forest);font-weight:600;display:block;}
+  .hpg-fact .l{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+  .proposal-card{background:var(--forest);color:#f0ebdb;border-radius:var(--radius);padding:2.6rem;box-shadow:var(--shadow);}
+  .proposal-card h3{font-family:var(--serif);font-size:1.7rem;margin-bottom:.8rem;color:#fff;}
+  .proposal-card p{color:#d8d2bd;margin-bottom:1.8rem;}
+  .btn-light{background:#fff;color:var(--forest);}
+  .btn-light:hover{background:var(--parchment);}
+  .impact-box{margin-top:1.75rem;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;padding:1.6rem;}
+  .impact-box h4{font-family:var(--serif);color:var(--forest);margin-bottom:.6rem;font-size:1.15rem;}
+  .impact-box p{font-size:.97rem;color:var(--ink);}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;}
+  .gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;}
+  .gallery img{width:100%;height:300px;object-fit:cover;}
+  .gallery figcaption{padding:1.3rem 1.6rem;border-top:3px solid var(--gold);}
+  .gallery figcaption h4{font-family:var(--serif);color:var(--forest);font-size:1.2rem;margin-bottom:.3rem;}
+  .gallery figcaption p{font-size:.95rem;color:var(--muted);margin:0;}
+
+  /* ---------- video ---------- */
+  .video-frame{max-width:860px;margin:0 auto;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .video-frame video{width:100%;display:block;background:#000;}
+
+  /* ---------- page hero (inner pages) ---------- */
+  .page-hero{background:var(--forest);color:#fff;padding:4.2rem 0 3.6rem;}
+  .page-hero h1{font-family:var(--serif);font-weight:600;font-size:2.7rem;margin-bottom:.7rem;}
+  .page-hero p{color:#d9d3bf;font-size:1.12rem;max-width:680px;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;}
+  .about-grid img{border-radius:var(--radius);box-shadow:var(--shadow);}
+  .quote{border-left:4px solid var(--gold);background:#fff;padding:1.4rem 1.6rem;border-radius:0 8px 8px 0;font-family:var(--serif);font-size:1.12rem;color:var(--forest);margin-top:1.8rem;box-shadow:var(--shadow);}
+
+  /* ---------- program cards (veterans) ---------- */
+  .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin-top:2.5rem;}
+  .program{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2.4rem;box-shadow:var(--shadow);position:relative;}
+  .program::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);border-radius:var(--radius) var(--radius) 0 0;}
+  .program h3{font-family:var(--serif);font-size:1.6rem;color:var(--forest);margin-bottom:.2rem;}
+  .program .tag{font-style:italic;color:var(--muted);margin-bottom:1.2rem;display:block;}
+  .program p,.program li{font-size:.98rem;}
+  .program ul{margin:.6rem 0 1rem 1.2rem;color:var(--ink);}
+  .program li{margin-bottom:.45rem;}
+  .program p{margin-bottom:.7rem;color:var(--ink);}
+  .lead-center{font-size:1.15rem;max-width:880px;margin:0 auto;text-align:center;color:var(--ink);}
+
+  /* ---------- forms ---------- */
+  .form-shell{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.8rem;max-width:920px;margin:0 auto;}
+  .form-shell h2{font-family:var(--serif);color:var(--forest);font-size:1.9rem;text-align:center;margin-bottom:.5rem;}
+  .form-shell .sub{text-align:center;color:var(--muted);margin-bottom:2.2rem;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;}
+  .form-group{margin-bottom:1.25rem;}
+  .form-group.full{grid-column:1/-1;}
+  .form-group label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.45rem;color:var(--ink);}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:.85rem 1rem;border:1px solid #cfc8b4;border-radius:6px;font-family:var(--sans);font-size:1rem;background:#fffdf8;color:var(--ink);}
+  .form-group textarea{min-height:130px;resize:vertical;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+  .checkbox-group{display:flex;gap:.8rem;align-items:flex-start;margin:1.4rem 0;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;}
+  .checkbox-group input{margin-top:.3rem;width:18px;height:18px;accent-color:var(--forest);flex-shrink:0;}
+  .checkbox-group label{font-size:.9rem;color:var(--muted);font-weight:400;}
+  .form-note{margin-top:1.4rem;background:#fdf6e3;border:1px solid var(--gold-soft);border-radius:8px;padding:1.1rem 1.3rem;font-size:.95rem;color:#6b5320;}
+  .form-note a{color:var(--forest);font-weight:700;}
+  .form-note.success{background:#eef5ef;border-color:#b9d4bf;color:#2c5a3c;}
+  .form-note.error{background:#fbeeec;border-color:#e5b3ad;color:#8c3a32;}
+
+  /* ---------- news / careers ---------- */
+  .article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:3rem;margin-bottom:2rem;}
+  .article h2{font-family:var(--serif);font-size:1.9rem;color:var(--forest);margin-bottom:.5rem;line-height:1.3;}
+  .dateline{color:var(--muted);font-size:.9rem;font-style:italic;margin-bottom:1.4rem;display:block;border-bottom:1px solid var(--line);padding-bottom:1.2rem;}
+  .article p{margin-bottom:1.1rem;}
+  .pullquote{border-left:4px solid var(--gold);margin:1.8rem 0;padding:1rem 1.6rem;font-family:var(--serif);font-size:1.25rem;color:var(--forest);background:var(--cream);border-radius:0 8px 8px 0;}
+  .small-print{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.4rem;}
+  .narrow{max-width:980px;margin:0 auto;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:start;}
+  .contact-list{list-style:none;padding:0;}
+  .contact-list li{padding:1.1rem 0;border-bottom:1px solid var(--line);}
+  .contact-list li:last-child{border-bottom:none;}
+  .contact-list h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:.3rem;}
+  .contact-list a{font-weight:600;color:var(--forest);text-decoration:none;font-size:1.1rem;}
+  .contact-list a:hover{text-decoration:underline;}
+  .contact-list p{margin:0;}
+  .contact-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:1.5rem;}
+  .contact-photo img{height:230px;width:100%;object-fit:cover;}
+  .contact-photo figcaption{padding:.9rem 1.2rem;font-size:.88rem;color:var(--muted);font-style:italic;background:#fff;}
+
+  /* ---------- footer CTA + footer ---------- */
+  .cta-band{background:var(--forest-deep);color:#fff;padding:4.5rem 0;text-align:center;}
+  .cta-band h2{font-family:var(--serif);font-size:2.3rem;margin-bottom:.8rem;}
+  .cta-band p{color:#cfc9b4;margin-bottom:2rem;font-size:1.08rem;}
+  .site-footer{background:var(--forest-deep);color:#cfc9b4;border-top:1px solid rgba(255,255,255,.12);padding:4rem 0 2rem;}
+  .footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+  .site-footer h4{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:1.2rem;}
+  .site-footer p{font-size:.95rem;}
+  .footer-links{list-style:none;padding:0;}
+  .footer-links li{margin-bottom:.55rem;}
+  .footer-links button{background:none;border:none;color:#cfc9b4;font-size:.95rem;cursor:pointer;padding:0;}
+  .footer-links button:hover{color:#fff;text-decoration:underline;}
+  .footer-contact{list-style:none;padding:0;font-size:.95rem;}
+  .footer-contact li{margin-bottom:.55rem;}
+  .footer-contact a{color:#fff;text-decoration:none;}
+  .footer-contact a:hover{text-decoration:underline;}
+  .footer-links a{color:#cfc9b4;font-size:.95rem;text-decoration:none;}
+  .footer-links a:hover{color:#fff;text-decoration:underline;}
+  .sms-disclosure{border-top:1px solid rgba(255,255,255,.12);padding:1.4rem 0;margin-bottom:1.6rem;font-size:.88rem;color:#cfc9b4;}
+  .sms-disclosure a{color:#fff;text-decoration:underline;}
+  .form-sms-disclosure{font-size:.88rem;color:var(--muted);margin:0 0 1.4rem;}
+  .form-sms-disclosure a{color:var(--forest);font-weight:600;text-decoration:underline;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#a89f86;}
+  .usda-statements{background:#efe9d8;padding:3rem 0;color:#4c554c;font-size:.82rem;line-height:1.65;}
+  .usda-statements h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--forest);margin:1.6rem 0 .5rem;}
+  .usda-statements h4:first-child{margin-top:0;}
+
+  /* ---------- modal ---------- */
+  .modal-veil{display:none;position:fixed;inset:0;background:rgba(20,42,30,.55);z-index:999;}
+  .modal-veil.open{display:block;}
+  .modal{max-width:640px;margin:8vh auto;background:#fff;border-radius:12px;padding:2.4rem;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.3);}
+  .modal h3{font-family:var(--serif);color:var(--forest);font-size:1.5rem;margin-bottom:1rem;padding-right:2rem;}
+  .modal ul{margin-left:1.2rem;line-height:1.8;}
+  .modal-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero h1{font-size:2.4rem;}
+    .hero-inner{padding:4.5rem 1.5rem 4rem;}
+    .trust-grid{grid-template-columns:1fr 1fr;}
+    .trust-cell:nth-child(3){border-left:none;}
+    .trust-cell{border-top:1px solid rgba(255,255,255,.12);}
+    .trust-cell:nth-child(-n+2){border-top:none;}
+    .cards,.program-grid,.gallery,.hpg-grid,.about-grid,.contact-grid{grid-template-columns:1fr;}
+    .values{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:2rem;}
+    .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.5rem 0;}
+    .main-nav.open{display:flex;}
+    .nav-item{text-align:left;padding:1rem 1.5rem;border-bottom:1px solid var(--line);}
+    .nav-item.active{border-bottom:1px solid var(--line);border-left:4px solid var(--gold);}
+    .nav-cta{margin:.7rem 1.5rem;text-align:center;}
+    .mobile-toggle{display:block;}
+    .site-header{position:sticky;}
+    .header-inner{position:relative;}
+    section.block{padding:3.5rem 0;}
+    .form-shell{padding:1.8rem;}
+    .form-grid{grid-template-columns:1fr;}
+    .article{padding:1.8rem;}
+  }
+
+  /* ---------- standalone form page ---------- */
+  .brand{text-decoration:none;}
+  .form-shell h1{font-family:var(--serif);color:var(--forest);font-size:1.9rem;text-align:center;margin-bottom:.5rem;line-height:1.3;}
+</style>
+</head>
+<body>
+<!-- Standalone copy of the Veteran Programs Interest Form in index.html. Keep the form, disclosure and submit script identical in both files. -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NextGen AgriSolutions home">
+      <img src="images/logo/logo-1-150x150.png" alt="NextGen AgriSolutions logo">
+      <span class="brand-text">
+        <span class="name">NextGen AgriSolutions</span>
+        <span class="sub">Orange Park, Florida</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="block tint" id="veteranFormSection">
+    <div class="container">
+      <div class="form-shell">
+        <h1>Veteran Programs Interest Form</h1>
+        <p class="sub">Takes about 3 minutes. We'll contact you about the program that's right for you.</p>
+        <form id="veteranForm">
+          <div class="form-grid">
+            <div class="form-group"><label for="vFullName">Full name *</label><input type="text" id="vFullName" required></div>
+            <div class="form-group"><label for="vPhone">Phone *</label><input type="tel" id="vPhone" required></div>
+            <div class="form-group"><label for="vEmail">Email *</label><input type="email" id="vEmail" required></div>
+            <div class="form-group"><label for="vCounty">County of residence *</label><input type="text" id="vCounty" required></div>
+          </div>
+          <div class="form-group"><label for="vVeteran">Are you a veteran of the U.S. Armed Forces (including Guard and Reserve)? *</label>
+            <select id="vVeteran" required><option value="">Select...</option><option>Yes</option><option>No</option><option>Currently serving, separating within 12 months</option></select></div>
+          <div class="form-group"><label for="vProgram">Which program interests you? *</label>
+            <select id="vProgram" required><option value="">Select...</option><option>Veteran Agricultural Pathways training</option><option>From Service to Soil navigator help and Farm Record Days</option><option>Both</option><option>Not sure, tell me more</option></select></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="vBranch">Branch and years of service (optional)</label><input type="text" id="vBranch"></div>
+            <div class="form-group"><label for="vFarming">Are you currently farming or ranching?</label>
+              <select id="vFarming"><option value="">Select...</option><option>Not yet</option><option>Yes, less than 10 years</option><option>Yes, more than 10 years</option></select></div>
+            <div class="form-group"><label for="vLand">Do you have access to land?</label>
+              <select id="vLand"><option value="">Select...</option><option>Own</option><option>Lease</option><option>Family land</option><option>Looking</option></select></div>
+            <div class="form-group"><label for="vUsda">Have you ever had a USDA farm number or applied for a USDA program?</label>
+              <select id="vUsda"><option value="">Select...</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+          </div>
+          <div class="form-group"><label for="vGoals">What would you like to do?</label><textarea id="vGoals" placeholder="Tell us in your own words..."></textarea></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="vBestTime">Best time to reach you</label><input type="text" id="vBestTime"></div>
+            <div class="form-group"><label for="vHeard">How did you hear about us?</label><input type="text" id="vHeard"></div>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="vConsent" required>
+            <label for="vConsent">I understand NextGen AgriSolutions will use this information to contact me about its veteran programs and will not share it outside the program team without my permission. *</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="vSmsConsent" name="smsConsent" value="yes">
+            <label for="vSmsConsent">Yes, I agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. (Optional)</label>
+          </div>
+          <p class="form-sms-disclosure">SMS Disclosure: By checking the SMS consent box on our Veteran Programs Interest Form, you agree to receive text messages from NextGen AgriSolutions Inc about program updates, training schedules, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent to receive text messages is not a condition of joining any program. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          <button type="submit" class="btn btn-forest" style="width:100%;font-size:1.05rem;">Submit Interest Form</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div style="margin-bottom:3rem;">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><a href="tel:9042995828">904-299-5828</a></li>
+          <li><a href="mailto:vets@nextgenagrisolutions.org">vets@nextgenagrisolutions.org</a></li>
+          <li>Orange Park, Florida</li>
+          <li>Mon–Fri, 9am–5pm ET</li>
+        </ul>
+        <ul class="footer-links"><li><a href="privacy.html">Privacy Policy</a></li></ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NextGen AgriSolutions Inc. All rights reserved.</span>
+      <span>A USDA grant recipient · Equal opportunity provider</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Required USDA statements -->
+<div class="usda-statements">
+  <div class="container">
+    <h4>Funding acknowledgment</h4>
+    <p>These programs are supported by the Enhancing Agricultural Opportunities for Military Veterans Program, award no. 2026-77029-47381, and the Outreach and Assistance for Socially Disadvantaged Farmers and Ranchers and Veteran Farmers and Ranchers Program, award no. 2026-48804-47364, from the U.S. Department of Agriculture&rsquo;s National Institute of Food and Agriculture. Any opinions, findings, conclusions, or recommendations expressed are those of the author(s) and do not necessarily reflect the view of the U.S. Department of Agriculture.</p>
+    <h4>Nondiscrimination statement</h4>
+    <p>In accordance with Federal civil rights law and U.S. Department of Agriculture (USDA) civil rights regulations and policies, this institution is prohibited from discriminating on the basis of race, color, national origin, sex, age, disability, and reprisal or retaliation for prior civil rights activity. Program information may be made available in languages other than English. Persons with disabilities who require alternative means of communication to obtain program information (e.g., Braille, large print, audiotape, American Sign Language) should contact the responsible State or local Agency or USDA&rsquo;s TARGET Center at (202) 720-2600 (voice and TTY) or contact USDA through the Federal Relay Service at (800) 877-8339. To file a program discrimination complaint, complete USDA Program Discrimination Complaint Form AD-3027, found online at https://www.usda.gov/oascr/how-to-file-a-program-discrimination-complaint. Submit the completed form to USDA by mail at U.S. Department of Agriculture, Office of the Assistant Secretary for Civil Rights, 1400 Independence Avenue, SW, Washington, D.C. 20250-9410; by fax at (833) 256-1665 or (202) 690-7442; or by email at program.intake@usda.gov. This institution is an equal opportunity provider.</p>
+  </div>
+</div>
+
+<script>
+  // --- Live form relay (Vercel + Resend). Delivery is configured in the external relay.
+  var FORM_ENDPOINT = 'https://nextgen-form-relay-tzb3-80zwrzsle-the-wider-lens.vercel.app/api/submit';
+
+  function formNote(form, cls, html){
+    var old = form.querySelector('.form-note');
+    if(old) old.remove();
+    var note = document.createElement('div');
+    note.className = 'form-note ' + cls;
+    note.innerHTML = html;
+    form.appendChild(note);
+    note.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  function wireRelayForm(formId, formType, collect, successHtml){
+    var form = document.getElementById(formId);
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var origLabel = btn ? btn.textContent : '';
+      if(btn){ btn.disabled = true; btn.textContent = 'Sending...'; }
+      var payload = collect(form);
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(function(resp){ return resp.json().catch(function(){ return {ok:false}; }); })
+      .then(function(data){
+        if(data && data.ok){
+          form.reset();
+          formNote(form, 'success', successHtml);
+        } else {
+          formNote(form, 'error', '<strong>Something went wrong sending your message.</strong> Please call <a href="tel:9042995828">904-299-5828</a> or email <a href="mailto:vets@nextgenagrisolutions.org">vets@nextgenagrisolutions.org</a>.');
+        }
+      })
+      .catch(function(){
+        formNote(form, 'error', '<strong>Something went wrong sending your message.</strong> Please call <a href="tel:9042995828">904-299-5828</a> or email <a href="mailto:vets@nextgenagrisolutions.org">vets@nextgenagrisolutions.org</a>.');
+      })
+      .finally(function(){ if(btn){ btn.disabled = false; btn.textContent = origLabel; } });
+    });
+  }
+
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  function collectVeteran(){
+    var full = val('vFullName').split(/\s+/);
+    var first = full.shift() || '', last = full.join(' ');
+    var extras = [];
+    if(val('vFarming')) extras.push('Farming experience: ' + val('vFarming'));
+    if(val('vLand')) extras.push('Land access: ' + val('vLand'));
+    if(val('vUsda')) extras.push('USDA programs: ' + val('vUsda'));
+    if(val('vBestTime')) extras.push('Best time to reach: ' + val('vBestTime'));
+    if(val('vHeard')) extras.push('Heard about us: ' + val('vHeard'));
+    var sms = document.getElementById('vSmsConsent');
+    extras.push('SMS consent: ' + (sms && sms.checked ? 'Yes, opted in to text messages' : 'No, do not text'));
+    var msg = val('vGoals');
+    if(extras.length) msg += (msg ? '\n\n' : '') + extras.join('\n');
+    return {
+      form: 'veteran',
+      website: '',
+      fields: {
+        firstName: first, lastName: last || '(not given)',
+        email: val('vEmail'), phone: val('vPhone'), county: val('vCounty'),
+        program: val('vProgram'),
+        branch: (val('vBranch') ? val('vBranch') + ' — ' : '') + 'Veteran status: ' + val('vVeteran'),
+        experience: 'See message details below.',
+        message: msg
+      }
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    wireRelayForm('veteranForm', 'veteran', collectVeteran,
+      '<strong>Thank you — your interest form was sent.</strong> A member of the NextGen team will reach out soon. If you need us sooner, call <a href="tel:9042995828">904-299-5828</a>.');
+  });
+</script>
+</body>
+</html>
